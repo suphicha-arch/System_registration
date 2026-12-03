@@ -42,19 +42,19 @@
           <article class="stat-card"><span class="stat-icon violet">✦</span><p>อีเวนต์ทั้งหมด</p><strong id="statEvents">—</strong><small>รายการในระบบ</small></article>
           <article class="stat-card"><span class="stat-icon pink">♙</span><p>ลงทะเบียนทั้งหมด</p><strong id="statRegs">—</strong><small>ทุกอีเวนต์</small></article>
           <article class="stat-card"><span class="stat-icon cyan">✓</span><p>ยืนยันแล้ว</p><strong id="statConfirmed">—</strong><small>สถานะยืนยัน</small></article>
-          <article class="stat-card"><span class="stat-icon amber">◷</span><p>รอตรวจสอบ</p><strong id="statPending">—</strong><small>รายการรอดำเนินการ</small></article>
+          <article class="stat-card"><span class="stat-icon amber">◷</span><p>ยกเลิก</p><strong id="statPending">—</strong><small>รายการรอดำเนินการ</small></article>
         </div>
         <div class="admin-card"><div class="card-heading"><div><h3>อีเวนต์ล่าสุด</h3><p>ภาพรวมกิจกรรมที่สร้างไว้</p></div><button class="text-button" data-goto="events">ดูทั้งหมด ↗</button></div><div id="overviewEvents" class="mini-event-list"></div></div>
       </section>
       <section class="admin-panel hidden" id="panel-events">
         <div class="admin-card"><div class="card-heading"><div><h3>รายการอีเวนต์</h3><p>สร้าง แก้ไขสถานะ และติดตามจำนวนผู้ลงทะเบียน</p></div><button class="btn btn-primary" id="newEventPanel">＋ เพิ่มอีเวนต์</button></div>
-          <div class="table-tools"><input id="adminEventSearch" placeholder="ค้นหาชื่องาน..." aria-label="ค้นหาอีเวนต์"><select id="eventStatusFilter" aria-label="กรองสถานะ"><option value="">ทุกสถานะ</option><option value="published">เผยแพร่</option><option value="draft">ฉบับร่าง</option><option value="cancelled">ยกเลิก</option></select></div>
+          <div class="table-tools"><input id="adminEventSearch" placeholder="ค้นหาชื่องาน..." aria-label="ค้นหาอีเวนต์"><select id="eventStatusFilter" aria-label="กรองสถานะ"><option value="">ทุกสถานะ</option><option value="open">เปิดลงทะเบียน</option><option value="closed">ปิดลงทะเบียน</option></select></div>
           <div class="table-scroll"><table><thead><tr><th>อีเวนต์</th><th>วัน / สถานที่</th><th>ลงทะเบียน</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="adminEventsBody"></tbody></table></div>
         </div>
       </section>
       <section class="admin-panel hidden" id="panel-attendees">
         <div class="admin-card"><div class="card-heading"><div><h3>ผู้ลงทะเบียน</h3><p>ค้นหา ตรวจสอบ และอัปเดตสถานะผู้เข้าร่วม</p></div><button class="btn btn-outline" id="exportCsv">⇩ ส่งออก CSV</button></div>
-          <div class="table-tools"><input id="attendeeSearch" placeholder="ค้นหาชื่อ / อีเมล / รหัส..." aria-label="ค้นหาผู้ลงทะเบียน"><select id="attendeeEventFilter" aria-label="เลือกอีเวนต์"><option value="">ทุกอีเวนต์</option></select><select id="attendeeStatusFilter" aria-label="กรองสถานะ"><option value="">ทุกสถานะ</option><option value="pending">รอตรวจสอบ</option><option value="confirmed">ยืนยันแล้ว</option><option value="cancelled">ยกเลิก</option></select></div>
+          <div class="table-tools"><input id="attendeeSearch" placeholder="ค้นหาชื่อ / อีเมล / รหัส..." aria-label="ค้นหาผู้ลงทะเบียน"><select id="attendeeEventFilter" aria-label="เลือกอีเวนต์"><option value="">ทุกอีเวนต์</option></select><select id="attendeeStatusFilter" aria-label="กรองสถานะ"><option value="">ทุกสถานะ</option><option value="confirmed">ยืนยันแล้ว</option><option value="checked_in">เช็กอินแล้ว</option><option value="cancelled">ยกเลิก</option></select></div>
           <div class="table-scroll"><table><thead><tr><th>ผู้ลงทะเบียน</th><th>อีเวนต์</th><th>วันที่ลงทะเบียน</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="attendeesBody"></tbody></table></div>
           <p id="attendeeCount" class="table-foot"></p>
         </div>
