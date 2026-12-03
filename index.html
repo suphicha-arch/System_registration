@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090816">
+  <title>NEON LIVE | Event Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">N</span><span>NEON<span class="brand-light">LIVE</span><small>EVENT REGISTRATION</small></span></a>
+  <div class="top-actions"><span class="live-pill"><i></i> LIVE EVENTS</span><button id="authOpen" class="btn btn-quiet">เข้าสู่ระบบ / Admin</button><button id="signOut" class="btn btn-quiet hidden">ออกจากระบบ</button></div>
+</header>
+<main>
+  <section id="publicView">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">MAKE TONIGHT UNFORGETTABLE</p><h1>ค่ำคืนที่มีแสงสี<br><span>และความทรงจำ</span></h1><p class="hero-sub">ค้นพบอีเวนต์ที่ใช่ แล้วจองที่ของคุณไว้ในค่ำคืนนี้</p><a href="#events" class="btn btn-primary">สำรวจอีเวนต์ <span>↘</span></a></div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-ring"></div><div class="hero-label">FEEL<br>THE<br><b>BEAT</b></div><div class="hero-spark">✦</div></div>
+    </section>
+    <section class="section-head" id="events"><div><p class="eyebrow">FIND YOUR NEXT MOMENT</p><h2>อีเวนต์ที่กำลังจะมาถึง</h2></div><div class="search-wrap"><span>⌕</span><input id="eventSearch" placeholder="ค้นหาชื่องาน / สถานที่..." aria-label="ค้นหาอีเวนต์"></div></section>
+    <div id="eventGrid" class="event-grid"><div class="loading">กำลังโหลดอีเวนต์...</div></div>
+    <section class="bottom-cta"><div><p class="eyebrow">YOUR NIGHT STARTS HERE</p><h2>เจอกันหน้าเวที</h2><p>ลงทะเบียนล่วงหน้า แล้วเตรียมตัวไปสนุกด้วยกัน</p></div><span class="cta-symbol">✳</span></section>
+  </section>
+
+  <section id="adminView" class="admin-view hidden">
+    <aside class="admin-sidebar">
+      <div class="sidebar-label">WORKSPACE</div>
+      <button class="side-link active" data-panel="overview"><span>▦</span> ภาพรวม</button>
+      <button class="side-link" data-panel="events"><span>✦</span> จัดการอีเวนต์</button>
+      <button class="side-link" data-panel="attendees"><span>♙</span> ผู้ลงทะเบียน</button>
+      <div class="sidebar-bottom"><span class="admin-avatar">A</span><div><b id="adminEmail">Admin</b><small>ผู้ดูแลระบบ</small></div></div>
+    </aside>
+    <div class="admin-main">
+      <div class="admin-top"><div><p class="eyebrow">CONTROL ROOM</p><h1 id="adminPageTitle">ภาพรวม</h1><p class="muted">จัดการอีเวนต์และผู้เข้าร่วมได้จากที่เดียว</p></div><button class="btn btn-primary" id="newEventTop">＋ สร้างอีเวนต์</button></div>
+      <div id="adminNotice" class="notice hidden" role="status"></div>
+      <section class="admin-panel" id="panel-overview">
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon violet">✦</span><p>อีเวนต์ทั้งหมด</p><strong id="statEvents">—</strong><small>รายการในระบบ</small></article>
+          <article class="stat-card"><span class="stat-icon pink">♙</span><p>ลงทะเบียนทั้งหมด</p><strong id="statRegs">—</strong><small>ทุกอีเวนต์</small></article>
+          <article class="stat-card"><span class="stat-icon cyan">✓</span><p>ยืนยันแล้ว</p><strong id="statConfirmed">—</strong><small>สถานะยืนยัน</small></article>
+          <article class="stat-card"><span class="stat-icon amber">◷</span><p>รอตรวจสอบ</p><strong id="statPending">—</strong><small>รายการรอดำเนินการ</small></article>
+        </div>
+        <div class="admin-card"><div class="card-heading"><div><h3>อีเวนต์ล่าสุด</h3><p>ภาพรวมกิจกรรมที่สร้างไว้</p></div><button class="text-button" data-goto="events">ดูทั้งหมด ↗</button></div><div id="overviewEvents" class="mini-event-list"></div></div>
+      </section>
+      <section class="admin-panel hidden" id="panel-events">
+        <div class="admin-card"><div class="card-heading"><div><h3>รายการอีเวนต์</h3><p>สร้าง แก้ไขสถานะ และติดตามจำนวนผู้ลงทะเบียน</p></div><button class="btn btn-primary" id="newEventPanel">＋ เพิ่มอีเวนต์</button></div>
+          <div class="table-tools"><input id="adminEventSearch" placeholder="ค้นหาชื่องาน..." aria-label="ค้นหาอีเวนต์"><select id="eventStatusFilter" aria-label="กรองสถานะ"><option value="">ทุกสถานะ</option><option value="published">เผยแพร่</option><option value="draft">ฉบับร่าง</option><option value="cancelled">ยกเลิก</option></select></div>
+          <div class="table-scroll"><table><thead><tr><th>อีเวนต์</th><th>วัน / สถานที่</th><th>ลงทะเบียน</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="adminEventsBody"></tbody></table></div>
+        </div>
+      </section>
+      <section class="admin-panel hidden" id="panel-attendees">
+        <div class="admin-card"><div class="card-heading"><div><h3>ผู้ลงทะเบียน</h3><p>ค้นหา ตรวจสอบ และอัปเดตสถานะผู้เข้าร่วม</p></div><button class="btn btn-outline" id="exportCsv">⇩ ส่งออก CSV</button></div>
+          <div class="table-tools"><input id="attendeeSearch" placeholder="ค้นหาชื่อ / อีเมล / รหัส..." aria-label="ค้นหาผู้ลงทะเบียน"><select id="attendeeEventFilter" aria-label="เลือกอีเวนต์"><option value="">ทุกอีเวนต์</option></select><select id="attendeeStatusFilter" aria-label="กรองสถานะ"><option value="">ทุกสถานะ</option><option value="pending">รอตรวจสอบ</option><option value="confirmed">ยืนยันแล้ว</option><option value="cancelled">ยกเลิก</option></select></div>
+          <div class="table-scroll"><table><thead><tr><th>ผู้ลงทะเบียน</th><th>อีเวนต์</th><th>วันที่ลงทะเบียน</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="attendeesBody"></tbody></table></div>
+          <p id="attendeeCount" class="table-foot"></p>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+<footer><span>NEON<span class="brand-light">LIVE</span></span><span>© 2026 · Make memories, safely.</span></footer>
+
+<div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modal-backdrop" data-close="authModal"></div><div class="modal-card"><button class="modal-close" data-close="authModal" aria-label="ปิด">×</button><p class="eyebrow">WELCOME BACK</p><h2 id="authTitle">เข้าสู่ระบบ</h2><p class="muted">เข้าสู่ระบบเพื่อจองบัตรหรือจัดการอีเวนต์</p><div class="auth-tabs"><button class="active" data-auth="login">เข้าสู่ระบบ</button><button data-auth="signup">สมัครสมาชิก</button></div><form id="authForm"><label>อีเมล<input type="email" id="authEmail" required autocomplete="email" placeholder="you@example.com"></label><label>รหัสผ่าน<input type="password" id="authPassword" required minlength="6" autocomplete="current-password" placeholder="อย่างน้อย 6 ตัวอักษร"></label><button class="btn btn-primary full" type="submit" id="authSubmit">เข้าสู่ระบบ</button></form><p id="authMessage" class="form-message"></p></div></div>
+
+<div id="registerModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="registerTitle"><div class="modal-backdrop" data-close="registerModal"></div><div class="modal-card"><button class="modal-close" data-close="registerModal" aria-label="ปิด">×</button><p class="eyebrow">SAVE YOUR SPOT</p><h2 id="registerTitle">ลงทะเบียนอีเวนต์</h2><p id="registerEventInfo" class="muted"></p><form id="registerForm"><label>ชื่อ-นามสกุล<input id="registerName" required maxlength="120" placeholder="ชื่อที่ใช้ลงทะเบียน"></label><label>เบอร์โทรศัพท์<input id="registerPhone" type="tel" maxlength="30" placeholder="08x-xxx-xxxx"></label><button class="btn btn-primary full" type="submit">ยืนยันลงทะเบียน</button></form><p id="registerMessage" class="form-message"></p></div></div>
+
+<div id="eventModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle"><div class="modal-backdrop" data-close="eventModal"></div><div class="modal-card modal-wide"><button class="modal-close" data-close="eventModal" aria-label="ปิด">×</button><p class="eyebrow">EVENT STUDIO</p><h2 id="eventModalTitle">สร้างอีเวนต์ใหม่</h2><form id="eventForm" class="form-grid"><label class="span-2">ชื่ออีเวนต์<input id="eventTitle" required maxlength="160" placeholder="เช่น Neon Night Festival"></label><label>วันที่และเวลา<input id="eventDate" type="datetime-local" required></label><label>สถานที่<input id="eventVenue" required maxlength="180" placeholder="สถานที่จัดงาน"></label><label>จำนวนที่นั่ง<input id="eventCapacity" type="number" min="1" max="100000" required value="200"></label><label>ราคาบัตร (บาท)<input id="eventPrice" type="number" min="0" max="10000000" required value="0"></label><label class="span-2">รายละเอียด<textarea id="eventDescription" rows="3" maxlength="2000" placeholder="รายละเอียดกิจกรรม / เงื่อนไข"></textarea></label><label>สถานะ<select id="eventStatus"><option value="published">เผยแพร่</option><option value="draft">ฉบับร่าง</option></select></label><div class="span-2 form-actions"><button type="button" class="btn btn-outline" data-close="eventModal">ยกเลิก</button><button type="submit" class="btn btn-primary">บันทึกอีเวนต์</button></div></form><p id="eventMessage" class="form-message"></p></div></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
